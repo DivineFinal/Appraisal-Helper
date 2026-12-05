@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hu">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="author" content="Vida Bence Dániel">
+		<title>Ribwich - Appraisal Helper</title>
+		<link rel="stylesheet" href="style.css">
+		<style>
+			#historical_bonus {
+				color: red;
+			}
+		</style>
+		<script src="ribwich.js"></script>
+	</head>
+	<body>
+		<main>
+			<header>
+				<h1>Appraisal Helper for Probably Stolen</h1>
+				<h2>Ribwich</h2>
+			</header>
+			<nav>
+				<div><a href="index.html">Index</a></div>
+				<div class="top_border"><a href="cybernetic.html">Cybernetic Hands</a></div>
+				<div class="top_border">Ribwich</div>
+				<div class="top_border"><a href="plasma.html">Plasma Cartridges</a></div>
+			</nav>
+			<form oninput="onInput()">
+				<div>Base Value: 150 Credits</div>
+				<div>Minimum Value: 40 Credits</div>
+				<h4>Counterfeit Check</h4>
+				<input type="checkbox" id="counterfeit" name="counterfeit">
+				<label for="counterfeit">Counterfeit</label><button type="button" onclick="questionMark('counterfeit')">?</button>
+				<h4>Production Date</h4>
+				<label for="production_date">Production Date:</label></br>
+				<input type="text" id="production_date" name="pdate" value="01/433" placeholder="01/433"><button type="button" onclick="questionMark('production_date')">?</button>
+				<div>Production Run: <span id="production_run">Second (no value change)</span></div>
+				<div>Historical Bonus (01/425 or 12/438) (+50C) <span id="historical_bonus">[Conditions Unmet]</span></div>
+				<h4>Packing Facility</h4>
+				<label for="facility">Packing Facility:</label></br>
+				<input type="text" id="facility" name="facility" value="35" placeholder="35"><button type="button" onclick="questionMark('packing_facility')">?</button>
+				<div>Packing Facility Quality: <span id="facility_quality">Standard (no value change)</span></div>
+				<h4>Deluxe and Double Meat</h4>
+				<input type="checkbox" id="deluxe" name="deluxe">
+				<label for="deluxe">Deluxe (+300C)</label><br>
+				<input type="checkbox" id="doublemeat" name="doublemeat">
+				<label for="doublemeat">Double Meat (+800C)</label>
+			</form>
+			<footer>
+				<div>Subtotal: <span id="subtotal">150</span> Credits</div>
+				<div>Total: <span id="total">150</span> Credits</div>
+			</footer>
+		</main>
+	</body>
+</html>

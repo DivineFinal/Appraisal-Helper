@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hu">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="author" content="Vida Bence Dániel">
+		<title>Plasma Cartridges - Appraisal Helper</title>
+		<link rel="stylesheet" href="style.css">
+		<style>
+			#WLD, #ZHS, #RNR, #IGN {
+				color: red;
+			}
+		</style>
+		<script src="plasma.js"></script>
+	</head>
+	<body>
+		<main>
+			<header>
+				<h1>Appraisal Helper for Probably Stolen</h1>
+				<h2>Plasma Cartridges</h2>
+			</header>
+			<nav>
+				<div><a href="index.html">Index</a></div>
+				<div class="top_border"><a href="cybernetic.html">Cybernetic Hands</a></div>
+				<div class="top_border"><a href="ribwich.html">Ribwich</a></div>
+				<div class="top_border">Plasma Cartridges</div>
+			</nav>
+			<form>
+				<div>Base Value: 300 Credits</div>
+				<div>Minimum Value: 90 Credits</div>
+				<h4>Cartridge Condition</h4>
+				<input type="radio" id="no_wear" name="condition" checked onChange="onConditionChange('none')">
+				<label for="no_wear">No Wear (no value change)</label><br>
+				<input type="radio" id="light_wear" name="condition" onChange="onConditionChange('light_wear')">
+				<label for="light_wear">Light Wear (-45C)</label><br>
+				<input type="radio" id="heavy_wear" name="condition" onChange="onConditionChange('heavy_wear')">
+				<label for="heavy_wear">Heavy Wear (-90C)</label><br>
+				<input type="checkbox" id="cracked" name="cracked" onChange="onConditionChange('checkbox')">
+				<label for="cracked">Cracked (-150C)</label><br>
+				<input type="checkbox" id="exposed_screws" name="exposed_screws" onChange="onConditionChange('checkbox')">
+				<label for="exposed_screws">Exposed Screws (-30C)</label><br>
+				<input type="checkbox" id="reinforced" name="reinforced" onChange="onConditionChange('checkbox')">
+				<label for="reinforced">Reinforced (+60C)</label>
+				<h4>Plasma Color</h4>
+				<input type="radio" id="standard" name="plasma_color" checked onChange="onPlasmaColorChange('standard')">
+				<label for="standard">Standard Grade (no value change)</label><br>
+				<input type="radio" id="high" name="plasma_color" onChange="onPlasmaColorChange('high')">
+				<label for="high">High Grade (+150C)</label><br>
+				<input type="radio" id="low" name="plasma_color" onChange="onPlasmaColorChange('low')">
+				<label for="low">Low Grade (-150C)</label>
+				<h4>Manufacturer</h4>
+				<label for="seal">Manufacturer Seal:</label><br>
+				<select id="seal" name="seal" onChange="onAnyChange()">
+					<option value="none">None</option>
+					<option value="WLD">Wild's Rides</option>
+					<option value="ZHS">ZhongHua Shipbuilding</option>
+					<option value="RNR">Republic Naval Requisition</option>
+					<option value="IGN">Ignition Lab</option>
+				</select>
+				<div>Wild's Rides (+60C)<button type="button" onclick="questionMark('WLD')">?</button><span id="WLD">[Conditions Unmet]</span></div>
+				<div>ZhongHua Shipbuilding (+120C)<button type="button" onclick="questionMark('ZHS')">?</button><span id="ZHS">[Conditions Unmet]</span></div>
+				<div>Republic Naval Requisition (+120C)<button type="button" onclick="questionMark('RNR')">?</button><span id="RNR">[Conditions Unmet]</span></div>
+				<div>Ignition Lab (+750C)<button type="button" onclick="questionMark('IGN')">?</button><span id="IGN">[Conditions Unmet]</span></div>
+			</form>
+			<footer>
+				<div>Subtotal: <span id="subtotal">300</span> Credits</div>
+				<div>Total: <span id="total">300</span> Credits</div>
+			</footer>
+		</main>
+	</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hu">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="author" content="Vida Bence Dániel">
+		<title>Cybernetic Hands - Appraisal Helper</title>
+		<link rel="stylesheet" href="style.css">
+		<style>
+			#tactical, #deluxe {
+				color: red;
+			}
+		</style>
+		<script src="cybernetic.js"></script>
+	</head>
+	<body>
+		<main>
+			<header>
+				<h1>Appraisal Helper for Probably Stolen</h1>
+				<h2>Cybernetic Hands</h2>
+			</header>
+			<nav>
+				<div><a href="index.html">Index</a></div>
+				<div class="top_border">Cybernetic Hands</div>
+				<div class="top_border"><a href="ribwich.html">Ribwich</a></div>
+				<div class="top_border"><a href="plasma.html">Plasma Cartridges</a></div>
+			</nav>
+			<form>
+				<div>Base Value: 100 Credits</div>
+				<div>Minimum Value: 50 Credits</div>
+				<h4>Material</h4>
+				<input type="radio" id="aluminum" name="material" checked onChange="onMaterialChange('aluminum')">
+				<label for="aluminum">Aluminum Alloy (no value change)</label><br>
+				<input type="radio" id="carbon" name="material" onChange="onMaterialChange('carbon')">
+				<label for="carbon">Carbon Composite (+50C)</label><br>
+				<input type="radio" id="gold" name="material" onChange="onMaterialChange('gold')">
+				<label for="gold">Gold Plated (+200C)</label>
+				<h4>Condition</h4>
+				<input type="radio" id="nowear" name="condition" checked onChange="onConditionChange('none')">
+				<label for="nowear">None (no value change)</label><br>
+				<input type="radio" id="wears" name="condition" onChange="onConditionChange('wears')">
+				<label for="wears">Wears (-35C)</label><br>
+				<input type="radio" id="damages" name="condition" onChange="onConditionChange('damages')">
+				<label for="damages">Damages (-85C)</label>
+				<h4>Control Interface</h4>
+				<input type="radio" id="emg" name="control_interface" checked onChange="onInterfaceChange('emg')">
+				<label for="emg">EMG (no value change)</label><br>
+				<input type="radio" id="emgplus" name="control_interface" onChange="onInterfaceChange('emgplus')">
+				<label for="emgplus">EMG+ (+45C)</label><br>
+				<input type="radio" id="neural" name="control_interface" onChange="onInterfaceChange('neural')">
+				<label for="neural">Neural Interface (+120C)</label><br>
+				<input type="radio" id="unspecified" name="control_interface" onChange="onInterfaceChange('unspecified')">
+				<label for="unspecified">Unspecified (-60C)</label><br>
+				<h4>Add-ons</h4>
+				<input type="checkbox" id="armored" name="armored" onChange="onAddonChange()">
+				<label for="armored">Armored (+50C)</label><br>
+				<input type="checkbox" id="blade" name="blade" onChange="onAddonChange()">
+				<label for="blade">Blade (+80C)</label><br>
+				<h4>Set Bonuses</h4>
+				<div>Tactical (+100C)<button type="button" onclick="questionMark('tactical')">?</button><span id="tactical">[Conditions Unmet]</span></div>
+				<div>Deluxe (+200C)<button type="button" onclick="questionMark('deluxe')">?</button><span id="deluxe">[Conditions Unmet]</span></div>
+			</form>
+			<footer>
+				<div>Subtotal: <span id="subtotal">100</span> Credits</div>
+				<div>Total: <span id="total">100</span> Credits</div>
+			</footer>
+		</main>
+	</body>
+</html>
