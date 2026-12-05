@@ -52,3 +52,6 @@ footer {
 #total {
 	font-weight: bold;
 }
+form ul {
+	list-style-position: inside;
+}

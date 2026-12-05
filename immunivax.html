@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="author" content="DivineFinal">
+		<title>Immunivax - Appraisal Helper</title>
+		<link rel="stylesheet" href="style.css">
+		<script src="immunivax.js"></script>
+	</head>
+	<body>
+		<main>
+			<header>
+				<h1>Appraisal Helper for Probably Stolen</h1>
+				<h2>Immunivax</h2>
+			</header>
+			<nav>
+				<div><a href="index.html">Index</a></div>
+				<div class="top_border"><a href="cybernetic.html">Cybernetic Hands</a></div>
+				<div class="top_border"><a href="ribwich.html">Ribwich</a></div>
+				<div class="top_border"><a href="plasma.html">Plasma Cartridges</a></div>
+				<div class="top_border">Immunivax</div>
+			</nav>
+			<form oninput="onInput()">
+				<div>Not an appraisal item, but I thought I'd include this anyway. -Dr. Jackson</div>
+				<div>Base Value: 160 Credits</div>
+				<div>Value Modifiers</div>
+				<ul>
+					<li>Genuine (Base Value)</li>
+					<li>Expired (-50% Value)</li>
+					<li>Counterfeit (-75% Value)</li>
+					<li>Unusable (-90% Value)</li>
+				</ul>
+				<h4>Indicator</h4>
+				<input type="radio" id="genuine" name="indicator" checked>
+				<label for="genuine">Genuine</label><br>
+				<input type="radio" id="expired" name="indicator">
+				<label for="expired">Expired</label><br>
+				<input type="radio" id="empty" name="indicator">
+				<label for="empty">Empty (Unusable)</label><br>
+				<h4>Counterfeit Check</h4>
+				<input type="checkbox" id="colors" name="colors">
+				<label for="colors">Incorrect Colors</label><br>
+				<input type="checkbox" id="label" name="label">
+				<label for="label">Missing/Incorrect Label</label>
+				<h4>Serial Number</h4>
+				<label for="serial_number">Serial Number:</label></br>
+				<input type="text" id="serial_number" name="serial_number" value="4251059" placeholder="1250000-4559999"><button type="button" onclick="questionMark('serial_number')">?</button>
+				<div>Serial Number Authenticity: <span id="serial_authenticity">Genuine</span></div>
+				<h4>Body Issues</h4>
+				<input type="checkbox" id="damaged" name="damaged">
+				<label for="damaged">Damaged (Unusable)</label>
+			</form>
+			<footer>
+				<div>Authenticity: <span id="authenticity">Genuine</span></div>
+				<div>Value: <span id="total">160</span> Credits</div>
+			</footer>
+		</main>
+	</body>
+</html>
