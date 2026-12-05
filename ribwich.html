@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html>
 	<head>
 		<meta charset="UTF-8">
 		<meta name="author" content="Vida Bence Dániel">
@@ -27,9 +27,17 @@
 			<form oninput="onInput()">
 				<div>Base Value: 150 Credits</div>
 				<div>Minimum Value: 40 Credits</div>
-				<h4>Counterfeit Check</h4>
-				<input type="checkbox" id="counterfeit" name="counterfeit">
-				<label for="counterfeit">Counterfeit</label><button type="button" onclick="questionMark('counterfeit')">?</button>
+				<h4>Counterfeit Check<button type="button" onclick="questionMark('counterfeit')">?</button></h4>
+				<input type="checkbox" id="packaging" name="packaging">
+				<label for="packaging">Missing/Torn/Counterfeit Packaging</label></br>
+				<input type="checkbox" id="davre_logo" name="davre_logo">
+				<label for="davre_logo">Missing/Incorrect Davre Logo</label></br>
+				<input type="checkbox" id="sticker" name="sticker">
+				<label for="sticker">Missing/Incorrect Ribwich Sticker</label><button type="button" onclick="questionMark('sticker')">?</button></br>
+				<input type="checkbox" id="undeluxe" name="undeluxe">
+				<label for="undeluxe">Incorrect Deluxe</label><button type="button" onclick="questionMark('undeluxe')">?</button></br>
+				<input type="checkbox" id="misc_counterfeit" name="misc_counterfeit">
+				<label for="misc_counterfeit">Miscellaneous</label>
 				<h4>Production Date</h4>
 				<label for="production_date">Production Date:</label></br>
 				<input type="text" id="production_date" name="pdate" value="01/433" placeholder="01/433"><button type="button" onclick="questionMark('production_date')">?</button>
